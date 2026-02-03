@@ -1,0 +1,18 @@
+services:
+  prueba:
+    image: ubuntu:26.04
+    container_name: prueba
+    command: ["tail", "-f", "/dev/null"]
+
+  amazon-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: amazon-project
+    image: amazon-app:dev
+    command: ["npm", "start"]
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+    ports:
+      - "3000:3000"
